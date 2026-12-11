@@ -29,7 +29,9 @@ FROM dbo.Carrito;
 GO
 
 /* ---------- Agregar al carrito ---------- */
-CREATE OR ALTER PROCEDURE dbo.sp_AgregarAlCarrito
+DROP PROCEDURE IF EXISTS dbo.sp_AgregarAlCarrito;
+GO
+CREATE PROCEDURE dbo.sp_AgregarAlCarrito
     @TipoProducto NVARCHAR(10),   -- 'Platillo' o 'Bebida'
     @ProductoID   INT,
     @Unidades     INT = 1
@@ -67,7 +69,9 @@ END;
 GO
 
 /* ---------- Cambiar unidades (0 o menos = quitar) ---------- */
-CREATE OR ALTER PROCEDURE dbo.sp_ActualizarUnidadesCarrito
+DROP PROCEDURE IF EXISTS dbo.sp_ActualizarUnidadesCarrito;
+GO
+CREATE PROCEDURE dbo.sp_ActualizarUnidadesCarrito
     @ItemCarritoID INT,
     @Unidades      INT
 AS
@@ -84,7 +88,9 @@ END;
 GO
 
 /* ---------- Quitar un item ---------- */
-CREATE OR ALTER PROCEDURE dbo.sp_QuitarDelCarrito
+DROP PROCEDURE IF EXISTS dbo.sp_QuitarDelCarrito;
+GO
+CREATE PROCEDURE dbo.sp_QuitarDelCarrito
     @ItemCarritoID INT
 AS
 BEGIN
@@ -94,7 +100,9 @@ END;
 GO
 
 /* ---------- Vaciar carrito ---------- */
-CREATE OR ALTER PROCEDURE dbo.sp_VaciarCarrito
+DROP PROCEDURE IF EXISTS dbo.sp_VaciarCarrito;
+GO
+CREATE PROCEDURE dbo.sp_VaciarCarrito
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -103,7 +111,9 @@ END;
 GO
 
 /* ---------- Ver carrito + total ---------- */
-CREATE OR ALTER PROCEDURE dbo.sp_VerCarrito
+DROP PROCEDURE IF EXISTS dbo.sp_VerCarrito;
+GO
+CREATE PROCEDURE dbo.sp_VerCarrito
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -118,7 +128,9 @@ GO
    - PrecioTotal   = suma de los subtotales
    - Vacia el carrito. Todo en una sola transaccion.
 */
-CREATE OR ALTER PROCEDURE dbo.sp_GenerarPedido
+DROP PROCEDURE IF EXISTS dbo.sp_GenerarPedido;
+GO
+CREATE PROCEDURE dbo.sp_GenerarPedido
     @PedidoID INT = NULL OUTPUT
 AS
 BEGIN
@@ -172,7 +184,9 @@ END;
 GO
 
 /* ---------- Consultar pedido ---------- */
-CREATE OR ALTER PROCEDURE dbo.sp_ObtenerPedido
+DROP PROCEDURE IF EXISTS dbo.sp_ObtenerPedido;
+GO
+CREATE PROCEDURE dbo.sp_ObtenerPedido
     @PedidoID INT
 AS
 BEGIN

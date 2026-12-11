@@ -1,6 +1,6 @@
 /* ============================================================
-   04_menu_por_horario.sql
-   sp_ObtenerMenu: devuelve el menu segun el momento del dia.
+   05_menu_por_horario.sql
+   usp_ObtenerMenu: devuelve el menu segun el momento del dia.
 
    Siempre se muestran:
      - Todas las bebidas
@@ -9,13 +9,15 @@
    ('Desayuno', 'Almuerzo' o 'Cena').
 
    @Disponibilidad = NULL  -> devuelve TODO el menu (sin filtrar)
-   @IncluirImagen  = 0     -> omite la columna Imagen (por si acaso);
-                              por si la app carga las imagenes por separado)
+   @IncluirImagen  = 0     -> omite la columna Imagen (respuesta mas liviana;
+                              util si la app carga las imagenes por separado)
    ============================================================ */
 USE MenuInteractivo;
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_ObtenerMenu
+DROP PROCEDURE IF EXISTS dbo.usp_ObtenerMenu;
+GO
+CREATE PROCEDURE dbo.usp_ObtenerMenu
     @Disponibilidad NVARCHAR(20) = NULL,   -- 'Desayuno' | 'Almuerzo' | 'Cena' | NULL
     @IncluirImagen  BIT = 1
 AS
@@ -50,12 +52,12 @@ END;
 GO
 
 /* ---------- Ejemplos ---------- */
--- EXEC dbo.sp_ObtenerMenu @Disponibilidad = N'Desayuno';
--- EXEC dbo.sp_ObtenerMenu @Disponibilidad = N'Almuerzo', @IncluirImagen = 0;
--- EXEC dbo.sp_ObtenerMenu @Disponibilidad = N'Cena';
--- EXEC dbo.sp_ObtenerMenu;      -- menu completo
+-- EXEC dbo.usp_ObtenerMenu @Disponibilidad = N'Desayuno';
+-- EXEC dbo.usp_ObtenerMenu @Disponibilidad = N'Almuerzo', @IncluirImagen = 0;
+-- EXEC dbo.usp_ObtenerMenu @Disponibilidad = N'Cena';
+-- EXEC dbo.usp_ObtenerMenu;      -- menu completo
 
 -- Verificacion de conteos (esperado: 15 'Siempre' + 15 del horario + 12 bebidas = 42)
 -- SELECT COUNT(*) FROM (EXEC ...) no es valido en T-SQL; usa:
--- EXEC dbo.sp_ObtenerMenu N'Desayuno', 0;   -- y revisa que devuelva 42 filas
+-- EXEC dbo.usp_ObtenerMenu N'Desayuno', 0;   -- y revisa que devuelva 42 filas
 GO

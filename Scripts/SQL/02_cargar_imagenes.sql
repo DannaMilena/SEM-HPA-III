@@ -2,6 +2,13 @@
    02_cargar_imagenes.sql
    Carga el CONTENIDO de cada PNG en las columnas
    Platillos.Imagen, Bebidas.Imagen y Dietas.Icono (VARBINARY(MAX)).
+
+   ANTES DE EJECUTAR: cambia @Ruta por la carpeta "imagenes" del repo.
+   IMPORTANTE: OPENROWSET(BULK) lee el archivo desde el SERVIDOR SQL,
+   asi que la ruta debe existir en esa maquina y la cuenta del servicio
+   de SQL Server debe tener permiso de lectura.
+   Si SQL Server esta en otro equipo, copia la carpeta alli o usa una
+   ruta de red (\\servidor\recurso\imagenes\).
    ============================================================ */
 USE MenuInteractivo;
 GO
